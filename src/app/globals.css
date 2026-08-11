@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Dancing+Script:wght@400..700&family=Indie+Flower&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Ruled Paper Background Styles */
+.notepad-paper {
+  background-color: #fdfbf7;
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.4),
+    0 8px 10px -6px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Ruled lines pattern */
+.ruled-lines-small {
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(59, 130, 246, 0.25) 32px);
+  background-size: 100% 32px;
+}
+
+.ruled-lines-medium {
+  background-image: linear-gradient(to bottom, transparent 35px, rgba(59, 130, 246, 0.25) 36px);
+  background-size: 100% 36px;
+}
+
+.ruled-lines-large {
+  background-image: linear-gradient(to bottom, transparent 43px, rgba(59, 130, 246, 0.25) 44px);
+  background-size: 100% 44px;
+}
+
+.ruled-lines-xlarge {
+  background-image: linear-gradient(to bottom, transparent 51px, rgba(59, 130, 246, 0.25) 52px);
+  background-size: 100% 52px;
+}
+
+/* Vertical Red/Magenta Margin Line */
+.margin-line-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 72px;
+  width: 2px;
+  background-color: #ec4899; /* Magenta / Rose Red */
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Font Classes */
+.font-arial {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.font-georgia {
+  font-family: Georgia, serif;
+}
+
+.font-courier {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.font-times {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.font-caveat {
+  font-family: 'Caveat', cursive;
+}
+
+.font-indie {
+  font-family: 'Indie Flower', cursive;
+}
+
+.font-dancing {
+  font-family: 'Dancing Script', cursive;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Print Styles for Native Print to PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1e293b !important;
+  }
+  header, footer, button, .pointer-events-none {
+    display: none !important;
+  }
+  .notepad-paper {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: #fdfbf7 !important;
+  }
+  textarea {
+    resize: none !important;
+  }
+}
